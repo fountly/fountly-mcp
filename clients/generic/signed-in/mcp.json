@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fountly": {
+      "url": "https://mcp.fountly.dev/mcp",
+      "type": "http"
+    }
+  }
+}

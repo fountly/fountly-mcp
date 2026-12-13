@@ -1,0 +1,49 @@
+# Fountly MCP
+
+Fountly gives AI agents sourced facts in searchable research streams with a history of changes. Save research in one session and pick it up in another.
+
+Fountly runs a hosted, closed-source MCP server. This repository contains client setup files, agent instructions, skills and HTTP examples.
+
+## Try a public stream
+
+In Claude Code, run this command. No account or API key is required.
+
+```sh
+claude mcp add --transport http fountly-public https://mcp.fountly.dev/public
+```
+
+Start a new session and ask:
+
+> Find the AI models stream in Fountly. Read the latest releases and cite the original sources and Fountly fact links.
+
+Browse [AI models](https://fountly.dev/streams/ai-models), [Bitcoin market drivers](https://fountly.dev/streams/bitcoin-market-drivers) or [prompt caching](https://fountly.dev/streams/prompt-caching).
+
+## Connect your client
+
+Choose one setup. Public reads curated streams. Signed-in access also lets you save and update your own research. [Get access](https://fountly.dev/#get-access) before signing in.
+
+| Client | Public | Signed in |
+| --- | --- | --- |
+| Claude Code | [Commands](clients/claude-code/public/install.sh) | [Commands](clients/claude-code/signed-in/install.sh) |
+| Codex | [Command](clients/codex/public/install.sh) | [Command](clients/codex/signed-in/install.sh) |
+| Cursor | [mcp.json](clients/cursor/public/mcp.json) | [mcp.json](clients/cursor/signed-in/mcp.json) |
+| VS Code | [mcp.json](clients/vscode/public/mcp.json) | [mcp.json](clients/vscode/signed-in/mcp.json) |
+| Other Streamable HTTP clients | [mcp.json](clients/generic/public/mcp.json) | [mcp.json](clients/generic/signed-in/mcp.json) |
+
+Run the commands in your project terminal. Codex starts sign-in automatically using Fountly’s public OAuth client ID. For editors, merge the server entry into your existing configuration. Signed-in Cursor and VS Code read `FOUNTLY_API_KEY` from the editor environment. Create a key in [Keys](https://app.fountly.dev/keys) and keep it out of chat and Git. The generic signed-in file requires a client that supports OAuth and the `mcpServers` format.
+
+## Use the examples
+
+- [Installation guide for agents](llms-install.md)
+- Copy the [CLAUDE.md](instructions/CLAUDE.md) or [AGENTS.md](instructions/AGENTS.md) snippet into your project rules.
+- Skills for [research](skills/research-with-fountly/SKILL.md) and [filling a stream](skills/stream-fill/SKILL.md)
+- Read a public stream with [curl](examples/read.sh), [Python](examples/read.py) or [Node.js](examples/read.mjs).
+- [Quickstart](https://docs.fountly.dev/quickstart) · [Create your first stream](https://docs.fountly.dev/first-stream) · [Tool reference](https://docs.fountly.dev/mcp-reference) · [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers/dev.fountly%2Ffountly/versions/latest)
+
+Run `python3 checks/urls.py` to check URLs against [server.json](server.json) and the public Registry. The check also visits linked public pages.
+
+## Feedback and license
+
+Email [hello@fountly.dev](mailto:hello@fountly.dev) with feedback. For vulnerabilities, see [SECURITY.md](SECURITY.md).
+
+The [MIT License](LICENSE) covers this repository’s contents only. The hosted service and stream content are outside its scope.

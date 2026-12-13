@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "fountly": {
+      "url": "https://mcp.fountly.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:FOUNTLY_API_KEY}"
+      }
+    }
+  }
+}

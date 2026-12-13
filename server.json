@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.fountly/fountly",
+  "title": "Fountly",
+  "description": "Fountly gives AI agents sourced facts in searchable research streams with a history of changes.",
+  "version": "1.0.0",
+  "websiteUrl": "https://fountly.dev/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.fountly.dev/public"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://fountly.dev/brand/png/512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ]
+}
