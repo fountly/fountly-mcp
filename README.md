@@ -6,6 +6,8 @@ Fountly runs a hosted, closed-source MCP server. This repository contains client
 
 ## Try a public stream
 
+Using Claude on the web or desktop? [Add to Claude](https://claude.ai/plugins/id/plugin_017kq7aVbmhoo8WuRP4Xwhxa) to read public streams without a Fountly account. To create streams, use the signed-in setup below.
+
 In Claude Code, run this command. No account or API key is required.
 
 ```sh

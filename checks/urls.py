@@ -5,6 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 from urllib.parse import quote, urlsplit
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 root = Path(__file__).resolve().parents[1]
@@ -26,7 +27,9 @@ if (
 signed = public.removesuffix("public") + "mcp"
 listing = scheme + f"{registry}/v0.1/servers/{quote(name, safe='')}/versions/latest"
 api = scheme + f"api.{domain}/v1/public/streams/"
+claude = "https://claude.ai/plugins/id/plugin_017kq7aVbmhoo8WuRP4Xwhxa"
 allowed = {
+    claude,
     public,
     signed,
     listing,
@@ -57,7 +60,8 @@ allowed.add(scheme + f"app.{domain}/keys")
 
 allowed.update(
     url.replace("#get-access", "?ref=github#get-access")
-    if "#" in url else url + "?ref=github"
+    if "#" in url
+    else url + "?ref=github"
     for url in tuple(allowed)
     if url.startswith((site + "streams/", scheme + f"docs.{domain}/"))
     or url == site + "#get-access"
@@ -92,10 +96,19 @@ for file in filter(None, files.split("\0")):
             if root not in dest.parents or not dest.is_file():
                 raise SystemExit(f"Broken relative link in {file}")
 
-if not {listing, public, signed} <= links:
+if not {listing, public, signed, claude} <= links:
     raise SystemExit("Missing Registry or connection URL")
 for url in sorted(links - {public, signed}):
-    with urlopen(url, timeout=20) as response:
+    try:
+        response = urlopen(url, timeout=20)
+    except HTTPError as error:
+        if url == claude and error.code == 403 and error.url == claude:
+            print(
+                "Claude listing: exact URL checked. HTTP 403, verify in a signed-in browser."
+            )
+            continue
+        raise
+    with response:
         if (
             response.status != 200
             or urlsplit(response.url).hostname != urlsplit(url).hostname
@@ -109,5 +122,5 @@ for url in sorted(links - {public, signed}):
         if url.startswith(api) and not json.load(response)["headings"]:
             raise SystemExit("Missing public headings")
 print(
-    f"Passed: {len(links)} unique URLs, client endpoints, Registry metadata and relative links."
+    f"Checked {len(links)} unique URLs, client endpoints, Registry metadata and relative links."
 )
