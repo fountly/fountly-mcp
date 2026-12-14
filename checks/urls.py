@@ -48,6 +48,7 @@ allowed.update(
     scheme + f"docs.{domain}/" + part
     for part in (
         "quickstart",
+        "limits-and-errors",
         "first-stream",
         "mcp-reference",
     )

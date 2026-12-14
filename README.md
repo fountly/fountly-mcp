@@ -38,7 +38,7 @@ Run the commands in your project terminal. Codex starts sign-in automatically us
 - Copy the [CLAUDE.md](instructions/CLAUDE.md) or [AGENTS.md](instructions/AGENTS.md) snippet into your project rules.
 - Skills for [research](skills/research-with-fountly/SKILL.md) and [filling a stream](skills/stream-fill/SKILL.md)
 - Read a public stream with [curl](examples/read.sh), [Python](examples/read.py) or [Node.js](examples/read.mjs).
-- [Quickstart](https://docs.fountly.dev/quickstart?ref=github) · [Create your first stream](https://docs.fountly.dev/first-stream?ref=github) · [Tool reference](https://docs.fountly.dev/mcp-reference?ref=github) · [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers/dev.fountly%2Ffountly/versions/latest)
+- [Quickstart](https://docs.fountly.dev/quickstart?ref=github) · [Pricing and limits](https://docs.fountly.dev/limits-and-errors?ref=github) · [Create your first stream](https://docs.fountly.dev/first-stream?ref=github) · [Tool reference](https://docs.fountly.dev/mcp-reference?ref=github) · [Official MCP Registry listing](https://registry.modelcontextprotocol.io/v0.1/servers/dev.fountly%2Ffountly/versions/latest)
 
 Run `python3 checks/urls.py` to check URLs against [server.json](server.json) and the public Registry. The check also visits linked public pages.
 
