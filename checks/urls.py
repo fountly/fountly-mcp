@@ -54,6 +54,14 @@ allowed.update(
 )
 allowed.add(scheme + f"app.{domain}/keys")
 
+allowed.update(
+    url.replace("#get-access", "?ref=github#get-access")
+    if "#" in url else url + "?ref=github"
+    for url in tuple(allowed)
+    if url.startswith((site + "streams/", scheme + f"docs.{domain}/"))
+    or url == site + "#get-access"
+)
+
 files = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode()
 links = set()
 for file in filter(None, files.split("\0")):
