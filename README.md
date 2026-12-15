@@ -1,6 +1,10 @@
 # Fountly MCP
 
-Fountly gives AI agents sourced facts in searchable research streams with a history of changes. Save research in one session and pick it up in another.
+**Research that travels.** Fountly gives AI agents sourced facts in searchable research streams with a history of changes.
+
+Working in one folder with one agent? A Markdown file works well. Fountly is for research that needs to travel.
+
+Ask your agent to save research with sources in a private stream. Use it across projects and client folders, pick it up on another machine or switch from Claude Code to Codex. Connect each tool to the same account and tell it to check the stream by name or add the instructions below to your project rules.
 
 Fountly runs a hosted, closed-source MCP server. This repository contains client setup files, agent instructions, skills and HTTP examples.
 
